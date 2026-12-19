@@ -1,0 +1,19 @@
+.picture { position: relative; display: grid; place-items: center; min-height: 480px; overflow: hidden; background: var(--orange); }
+.picture[data-service='custom-hanging-quotes'], .picture[data-service='karaoke'] { background: var(--black); }
+.picture > svg { width: 100%; height: 100%; }
+.photos { position: absolute; inset: 0; display: grid; gap: 6px; background: var(--white); }
+.photos[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photos[data-count='3'] { grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.7fr) minmax(0, 1fr); }
+.photos[data-count='3'] img:first-child { grid-row: span 2; }
+.photos img { width: 100%; height: 100%; object-fit: cover; }
+.portraits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%; width: 78%; }
+.boards { display: grid; gap: 14px; width: 58%; }
+.boards img { width: 100%; height: auto; }
+.white { fill: #fff; }
+.orange { fill: var(--orange); }
+.beam { fill: #2a2a2a; }
+.words, .sung { fill: none; stroke: #777; stroke-width: 16; stroke-linecap: round; }
+.sung { stroke: var(--orange); }
+.mesh { fill: none; stroke: #b5b5b5; stroke-width: 4; }
+
+@media (max-width: 860px) { .picture { min-height: 0; aspect-ratio: 1 / 0.9; } }

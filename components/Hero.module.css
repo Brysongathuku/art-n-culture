@@ -1,0 +1,28 @@
+.hero { position: relative; display: grid; place-items: center; height: calc(100svh - 76px); min-height: 560px; max-height: 1000px; overflow: clip; background: var(--black); color: var(--white); }
+.wall { position: absolute; inset: -6% -4%; display: flex; flex-direction: column; justify-content: center; gap: 30px; transform: rotate(-4deg); }
+.hero::before { content: ''; position: absolute; z-index: 1; inset: 0; background: rgb(0 0 0 / 0.6); }
+.row { display: flex; width: max-content; animation: drift 80s linear infinite; }
+.row:nth-child(2) { animation-direction: reverse; animation-duration: 95s; }
+.item { flex: none; width: clamp(190px, max(19vw, 36svh), 360px); padding-right: 30px; }
+.wall[data-paused='true'] .row { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 32px var(--gutter); text-align: center; text-shadow: 0 2px 18px rgb(0 0 0 / 0.65); }
+.copy h1 { max-width: 11em; font: 800 clamp(3rem, 7.6vw, 7.2rem) / 0.95 var(--display); letter-spacing: -0.045em; text-wrap: balance; }
+.copy p { max-width: 27em; margin-top: 26px; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 500; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 30px; margin-top: 30px; }
+.actions :global(.button) { text-shadow: none; }
+.link { padding-block: 12px; font-weight: 700; text-decoration-thickness: 3px; text-decoration-color: var(--orange); text-underline-offset: 6px; }
+.pause { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 6px; background: var(--white); cursor: pointer; }
+.pause svg { width: 20px; fill: var(--black); }
+
+@media (max-width: 860px) {
+  .hero { height: calc(100svh - 66px); }
+  .wall { inset: -6% -20%; gap: 20px; }
+  .item { padding-right: 20px; }
+  .pause { right: 12px; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row { animation: none; }
+  .pause { display: none; }
+}

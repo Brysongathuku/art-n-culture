@@ -1,0 +1,18 @@
+.section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #000; color: #fff; }
+.copy { display: flex; flex-direction: column; gap: 32px; padding: var(--section) 48px var(--section) max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); }
+.copy address { font-size: clamp(1.35rem, 2vw, 1.7rem); font-style: normal; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.call { padding-block: 12px; font-weight: 700; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.copy dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; padding-top: 28px; border-top: 2px solid #444; }
+.copy dt { color: #bdbdbd; font-size: 1rem; }
+.copy dd { font-size: 1.15rem; font-weight: 600; }
+.copy dd a { display: inline-block; padding-block: 6px; text-underline-offset: 5px; }
+.map { position: relative; min-height: 440px; background: #222; }
+.map p { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #cfcfcf; text-align: center; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 860px) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .copy { padding: var(--section) var(--gutter) 56px; }
+  .map { min-height: 380px; }
+}

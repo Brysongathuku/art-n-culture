@@ -1,0 +1,12 @@
+.section { padding-block: var(--section); background: var(--white); }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(36px, 6vw, 96px); }
+.grid details { border-bottom: 2px solid var(--black); }
+.grid details:first-child { border-top: 2px solid var(--black); }
+.grid summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; list-style: none; cursor: pointer; }
+.grid summary::-webkit-details-marker { display: none; }
+.grid summary svg { flex: none; width: 24px; fill: none; stroke: var(--orange); stroke-width: 3.5; transition: transform 0.25s var(--ease); }
+.grid details[open] summary svg { transform: rotate(45deg); }
+.grid details p { max-width: 36em; padding-bottom: 22px; color: #333; }
+
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .grid summary svg { transition: none; } }

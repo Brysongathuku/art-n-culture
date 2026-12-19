@@ -1,0 +1,33 @@
+.hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: min(calc(100svh - 76px), 820px); }
+.copy { display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(24px, 4vw, 64px) 56px max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; margin-bottom: 22px; font-size: 1rem; }
+.crumbs li + li::before { content: '/'; margin-inline: 10px; color: var(--muted); }
+.crumbs a { display: inline-block; padding-block: 8px; text-underline-offset: 4px; }
+.copy h1 { font: 800 clamp(2.6rem, 5vw, 4.8rem) / 0.98 var(--display); letter-spacing: -0.04em; text-wrap: balance; }
+.intro { max-width: 30em; margin-top: 24px; font-size: 1.25rem; }
+.price { margin-top: 26px; font: 800 1.7rem/1.2 var(--display); letter-spacing: -0.03em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 20px; }
+.more { padding-block: 12px; font-weight: 700; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.info { padding-block: var(--section); background: var(--orange); }
+.columns { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px clamp(40px, 7vw, 110px); }
+.steps { margin-top: 32px; }
+.steps li { padding-block: 20px; border-top: 2px solid var(--black); }
+.steps h3 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.02em; }
+.steps p { margin-top: 6px; font-size: 1.15rem; }
+.details { margin-top: 32px; }
+.details li { padding-block: 20px; border-top: 2px solid var(--black); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+
+.others { padding-block: 0 var(--section); }
+.others ul { margin-top: 32px; }
+.others a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding: 20px 4px; border-top: 2px solid var(--black); font: 700 clamp(1.4rem, 2.6vw, 2rem) / 1.2 var(--display); letter-spacing: -0.025em; text-decoration: none; transition: background-color 0.2s, padding 0.2s var(--ease); }
+.others li:last-child a { border-bottom: 2px solid var(--black); }
+.others a:hover { padding-inline: 18px; background: var(--orange); }
+.others span { font: 500 1.125rem/1.4 var(--body); letter-spacing: 0; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .copy { padding: 24px var(--gutter) 40px; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .others a { transition: none; } }

@@ -1,0 +1,34 @@
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(36px, 6vw, 96px); margin-top: var(--section); }
+.controls { display: flex; flex-direction: column; gap: 26px; }
+.controls h3 { font: 800 clamp(2rem, 4vw, 3.25rem) / 1 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.sizes { display: grid; grid-template-columns: repeat(5, 1fr); border: 2px solid #000; }
+.sizes label { position: relative; display: grid; place-items: center; min-height: 58px; font: 800 1.35rem/1 var(--display); letter-spacing: -0.02em; cursor: pointer; transition: background-color 0.2s; }
+.sizes label + label { border-left: 2px solid #000; }
+.sizes label:hover { background: #f0f0f0; }
+.sizes label:has(:checked) { background: var(--orange); }
+.sizes label:has(:focus-visible) { z-index: 1; outline: 3px solid #000; outline-offset: 3px; }
+.sizes input { position: absolute; opacity: 0; }
+.choice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.choice strong { font: 800 2.6rem/1 var(--display); letter-spacing: -0.04em; }
+.choice span { color: var(--muted); }
+
+.room { position: relative; container-type: inline-size; aspect-ratio: 4 / 3; overflow: hidden; background: var(--wall); }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame {
+  position: absolute;
+  left: 50%;
+  bottom: 48%;
+  transform: translateX(-50%);
+  box-shadow: 0.35cqw 0.35cqw 0 #1c1210, 0.9cqw 1.1cqw 1.8cqw rgb(40 34 28 / 0.42);
+  transition: width 0.6s var(--ease), height 0.6s var(--ease);
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 18px; }
+.upload p { flex: 1 1 15em; color: var(--muted); font-size: 1rem; }
+.file { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border: 2px solid #000; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.file:hover { background: #000; color: #fff; }
+.file:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px; }
+.file input { position: absolute; inset: 0; width: 100%; opacity: 0; pointer-events: none; }
+
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .frame { transition: none; } }

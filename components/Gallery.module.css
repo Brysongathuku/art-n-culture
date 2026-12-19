@@ -1,0 +1,19 @@
+.gallery { padding-block: var(--section); overflow: clip; background: var(--black); color: var(--white); }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.arrows { display: flex; gap: 10px; }
+.arrows button { display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--white); border-radius: 6px; background: none; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.arrows button:hover { border-color: var(--orange); background: var(--orange); color: var(--black); }
+.arrows svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.viewport { padding-block: 56px 48px; cursor: grab; }
+.viewport:active { cursor: grabbing; }
+.track { display: flex; touch-action: pan-y pinch-zoom; }
+.slide { flex: 0 0 min(26vw, 48svh); min-width: 0; padding-inline: 12px; }
+.slide > div { will-change: transform; }
+.caption { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.caption p { font: 700 clamp(1.4rem, 2.2vw, 1.9rem) / 1.2 var(--display); letter-spacing: -0.02em; }
+
+@media (max-width: 860px) {
+  .slide { flex-basis: 66vw; padding-inline: 6px; }
+  .viewport { padding-block: 40px 40px; }
+  .arrows { display: none; }
+}
